@@ -4,13 +4,10 @@ const sequelize = require('./config/db');  // Correct path to db.js
 const userRoutes = require('./routes/userRoutes');
 
 const app = express();
-
 // Middleware to parse JSON request bodies
 app.use(express.json());  // Using Express's built-in JSON parser
-
 // Routes
 app.use('/api/users', userRoutes);
-
 // Sync database and start the server
 sequelize.sync()
   .then(() => {
